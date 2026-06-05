@@ -530,9 +530,14 @@ button { font-family: inherit; }
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 
-<!-- ============ data.jsx ============ -->
+<!-- ============ Gavel — all modules in one Babel scope ============ -->
+<!-- Combined into a single text/babel block on purpose: Babel Standalone
+     runs each inline block as a separate global script, so cross-block
+     top-level declarations (e.g. fmtYears) would collide. One scope = no
+     collisions, and every symbol resolves directly. -->
 <script type="text/babel" data-presets="react">
-// data — fictional content for Gavel. All judges/cases are invented.
+// ================= data: fictional content for Gavel =================
+// All judges, courts, cases and statistics are invented.
 
 // ---- formatting helpers ----
 function fmtYears(y) {
@@ -651,11 +656,8 @@ window.GAVEL = {
   JUDGES, byId, POSTS, BADGES, ALL_BADGE_KEYS, CATEGORIES,
   TIERS, tierFor, nextTier, fmtYears, fmtINR, ME: byId.me,
 };
-</script>
 
-<!-- ============ icons.jsx ============ -->
-<script type="text/babel" data-presets="react">
-// icons — minimal monoline UI icon set for Gavel
+// ================= icons: minimal monoline UI icon set =================
 // Usage: <Icon name="home" /> ; size via CSS (width/height on svg)
 const ICON_PATHS = {
   // gavel / logo
@@ -701,12 +703,11 @@ function Icon({ name, fill = false, ...rest }) {
 }
 
 window.Icon = Icon;
-</script>
 
-<!-- ============ components.jsx ============ -->
-<script type="text/babel" data-presets="react">
-// shared Gavel components
-const { fmtYears, fmtINR, tierFor, nextTier, BADGES, byId } = window.GAVEL;
+// ================= shared Gavel components =================
+// fmtYears/fmtINR/tierFor/nextTier/BADGES/byId already exist in this scope
+// (declared in the data section above), so we use them directly — no
+// re-destructuring from window.GAVEL, which would be a redeclaration error.
 
 function Avatar({ j, size = 36, ring = false, sq = false }) {
   return (
@@ -843,11 +844,8 @@ function PostCard({ post, onOpenProfile, scoreStyle }) {
 }
 
 Object.assign(window, { Avatar, Verified, Tier, Stat, StatGroup, BadgeMark, BadgeShelf, PostCard });
-</script>
 
-<!-- ============ screens.jsx ============ -->
-<script type="text/babel" data-presets="react">
-// Gavel screens: Feed, Profile, Leaderboard, Badges, Create
+// ================= screens: Feed, Profile, Leaderboard, Badges, Create =================
 const G = window.GAVEL;
 
 // ============ HOME FEED ============
@@ -1150,11 +1148,8 @@ function CreateScreen({ scoreStyle }) {
 }
 
 Object.assign(window, { FeedScreen, ProfileScreen, LeaderboardScreen, BadgesScreen, CreateScreen });
-</script>
 
-<!-- ============ app.jsx ============ -->
-<script type="text/babel" data-presets="react">
-// Gavel root: shell, routing, right rail
+// ================= app root: shell, routing, right rail =================
 const GG = window.GAVEL;
 
 const FONT_PAIRS = {
